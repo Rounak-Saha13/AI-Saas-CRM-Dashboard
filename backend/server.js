@@ -48,6 +48,7 @@ app.use("/auth", authRoutes);
 app.use("/leads", leadRoutes);
 app.use("/notes", noteRoutes);
 app.use("/tasks", taskRoutes);
+app.use("/contacts", contactRoutes);
 app.use("/contact", contactRoutes);
 
 app.use("/ai", aiRoutes);
