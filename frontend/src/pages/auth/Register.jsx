@@ -22,8 +22,8 @@ export default function Register() {
     setSubmitting(true);
     try {
       await registerUser(data);
-      toast.success("Account created — welcome to Nexora! 🎉");
-      navigate("/", { replace: true });
+      toast.success("Account created — please sign in.");
+      navigate("/login", { replace: true, state: { email: data.email } });
     } catch (err) {
       toast.error(err.message || "Registration failed");
     } finally {

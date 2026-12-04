@@ -18,7 +18,9 @@ export default function Login() {
     handleSubmit,
     setValue,
     formState: { errors },
-  } = useForm({ defaultValues: { email: "", password: "" } });
+  } = useForm({
+    defaultValues: { email: location.state?.email || "", password: "" },
+  });
 
   const onSubmit = async (data) => {
     setSubmitting(true);

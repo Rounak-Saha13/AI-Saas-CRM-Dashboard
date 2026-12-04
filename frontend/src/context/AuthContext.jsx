@@ -38,8 +38,9 @@ export function AuthProvider({ children }) {
   }, []);
 
   const register = useCallback(async (data) => {
-    const res = await authApi.register(data);
-    return persist(res);
+    await authApi.register(data);
+    localStorage.removeItem(TOKEN_KEY);
+    setUser(null);
   }, []);
 
   const logout = useCallback(() => {
