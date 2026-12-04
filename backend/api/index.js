@@ -2,11 +2,15 @@ import { connectDB } from "../config/db.js";
 import app from "../server.js";
 
 let databaseConnection;
-const frontendOrigin = "https://ai-saas-crm-dashboard.vercel.app";
+const allowedOrigins = new Set([
+    process.env.CLIENT_URL,
+    "https://ai-saas-crm-dashboard.vercel.app",
+    "http://localhost:5173",
+].filter(Boolean));
 
 export default async function handler(req, res) {
     const origin = req.headers.origin;
-    if (origin === frontendOrigin) {
+    if (allowedOrigins.has(origin)) {
         res.setHeader("Access-Control-Allow-Origin", origin);
         res.setHeader("Access-Control-Allow-Credentials", "true");
         res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
